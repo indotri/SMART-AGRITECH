@@ -133,11 +133,11 @@ void processIrrigationLogic() {
   }
   int rawSoil = (int)(sumSoil / 20);
 
-  // Kalibrasi Sensor Tanah Berdasarkan Karakteristik Fisik:
-  // - Di udara bebas (kering total): ADC ~3500 -> 0%
-  // - Dicelup ke dalam air (sangat basah): ADC ~3100 -> 100%
-  const int SOIL_DRY_ADC = 3500;
-  const int SOIL_WET_ADC = 3100;
+  // Kalibrasi Sensor Tanah Berdasarkan Pengukuran Fisik Langsung (COM9):
+  // - Di udara bebas (kering total): ADC ~3250-3286 -> 0%
+  // - Dicelup ke dalam air (sangat basah): ADC ~1100 -> 100%
+  const int SOIL_DRY_ADC = 3250;
+  const int SOIL_WET_ADC = 1100;
   int instantMoisture = 0;
   if (rawSoil >= SOIL_DRY_ADC) {
     instantMoisture = 0;
