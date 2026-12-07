@@ -68,9 +68,9 @@ bool manualPumpTarget = false;
 
 void processIrrigationLogic() {
   // 1. Baca data sensor lingkungan
-  const int pinsToTry[] = {15, 13, 14, 23, 18, 19};
+  const int pinsToTry[] = {15, 13, 14, 23, 18, 19, 5, 16, 17, 21, 22, 25, 26, 32, 33, 2};
   float airHumidity = dht.readHumidity(true);
-  float airTemp = dht.readTemperature(false, true);
+  float airTemp = dht.readTemperature(false, false);
 
   if (isnan(airHumidity) || isnan(airTemp)) {
     for (size_t i = 0; i < sizeof(pinsToTry) / sizeof(pinsToTry[0]); i++) {
@@ -79,7 +79,7 @@ void processIrrigationLogic() {
       DHT tryDht22(p, DHT22);
       tryDht22.begin();
       float h = tryDht22.readHumidity(true);
-      float t = tryDht22.readTemperature(false, true);
+      float t = tryDht22.readTemperature(false, false);
       if (!isnan(h) && !isnan(t)) {
         activeDhtPin = p;
         dht = tryDht22;
@@ -94,7 +94,7 @@ void processIrrigationLogic() {
       DHT tryDht11(p, DHT11);
       tryDht11.begin();
       h = tryDht11.readHumidity(true);
-      t = tryDht11.readTemperature(false, true);
+      t = tryDht11.readTemperature(false, false);
       if (!isnan(h) && !isnan(t)) {
         activeDhtPin = p;
         dht = tryDht11;
